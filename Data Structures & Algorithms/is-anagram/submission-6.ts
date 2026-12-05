@@ -1,0 +1,28 @@
+class Solution {
+    /**
+     * @param {string} s
+     * @param {string} t
+     * @return {boolean}
+     */
+    isAnagram(s: string, t: string): boolean {
+        if (s.length !== t.length) return false;
+        
+        const sMap = new Map<string, number>();
+        const tMap = new Map<string, number>();
+
+        for (const sItem of s) {
+            sMap.set(sItem, (sMap.get(sItem) || 0) + 1);
+        }
+
+        for (const tItem of t) {
+            tMap.set(tItem, (tMap.get(tItem) || 0) + 1);
+        }
+
+        for (const [key, value] of sMap) {
+            if (!tMap.has(key) || tMap.get(key) !== value) return false;
+        }
+
+
+        return true;
+    }
+}
